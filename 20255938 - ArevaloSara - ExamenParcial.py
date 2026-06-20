@@ -3,6 +3,11 @@ from abc import ABC, abstractmethod
 # Requerimientos del Negocio
 
 class RegistroAtencion(ABC):
+
+    CODIGO_USUARIO = "EMP_01"
+    CODIGO_AUXILIAR = "AUX_01"
+    ESTADO_CUENTA = "ACTIVA"
+    
     def __init__(self, registro_id: str, carnet_alumno: str, bibliotecario_encargado):
         self.registro_id = registro_id
         self.carnet_alumno = carnet_alumno
@@ -25,6 +30,17 @@ class RegistroAtencion(ABC):
     def calcular_multa(self):
         pass
 
+    def promedio_multas(self, promedio_multas):
+        promedio_multas = sum(self.calcular_multa)/len(self.calcular_multa)
+
+    def restriccion_examenes_parciales(self, CODIGO_AUXILIAR, lista_de_espera):
+        ESTADO_CUENTA = "ACTIVA"
+        if self.promedio_multas > 15:
+            ESTADO_CUENTA = "SUSPENDIDA"
+        if CODIGO_AUXILIAR and lista_de_espera:
+            ESTADO_CUENTA = "SUSPENDIDA"
+        return ESTADO_CUENTA
+          
 class BibliotecarioEncargado:
     def __init__(self, nombre_empleado, codigo_usuario):
         self.nombre_empleado = nombre_empleado
